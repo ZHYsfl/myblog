@@ -1,0 +1,109 @@
+{
+  "plates": [
+    {
+      "elements": [
+        {
+          "type": "text",
+          "x": 500,
+          "y": 34,
+          "content": { "zh": "AI-Whys · Moshi 篇", "en": "AI-Whys · Moshi volume" },
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 500,
+          "y": 76,
+          "content": {
+            "zh": "全双工实时语音交互大模型 · PyTorch 完整复现",
+            "en": "full-duplex real-time speech LLM · full PyTorch reproduction"
+          },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        { "type": "circle", "x": 200, "y": 190, "r": 62 },
+        {
+          "type": "text",
+          "x": 200,
+          "y": 194,
+          "content": "Mimi",
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        { "type": "arrow", "from": [266, 190], "to": [404, 190] },
+        { "type": "circle", "x": 480, "y": 190, "r": 70, "accent": true },
+        {
+          "type": "text",
+          "x": 480,
+          "y": 194,
+          "content": "MoshiLM",
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        { "type": "arrow", "from": [554, 190], "to": [692, 190] },
+        { "type": "circle", "x": 758, "y": 190, "r": 62 },
+        {
+          "type": "text",
+          "x": 758,
+          "y": 194,
+          "content": "Depformer",
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 200,
+          "y": 290,
+          "content": {
+            "zh": "流式空洞卷积 + 流式 Transformer + RVQ",
+            "en": "streaming dilated conv + streaming Transformer + RVQ"
+          },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 480,
+          "y": 290,
+          "content": {
+            "zh": "时间维 · teacher forcing",
+            "en": "time axis · teacher forcing"
+          },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 758,
+          "y": 290,
+          "content": {
+            "zh": "码本维 · 逐层生成 codes",
+            "en": "codebook axis · layer-wise codes"
+          },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 500,
+          "y": 344,
+          "content": {
+            "zh": "LoRA 微调 · vLLM 式 continuous batching · 流式推理",
+            "en": "LoRA fine-tuning · vLLM-style continuous batching · streaming inference"
+          },
+          "size": "s",
+          "tone": "accent",
+          "align": "center"
+        }
+      ]
+    }
+  ]
+}

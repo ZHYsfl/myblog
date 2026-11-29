@@ -1,0 +1,41 @@
+---
+title: 'AI-Whys 新增 Moshi 篇：全双工实时语音交互大模型的全剖析与 PyTorch 复现'
+date: 2026-11-30
+category: 'ai-theory'
+tags: ['Moshi', '全双工语音', 'LoRA', 'PyTorch', '开源']
+lang: 'zh'
+slug: 'ai-whys-moshi'
+translationOf: 'ai-whys-moshi'
+readingTime: 3
+description: ''
+---
+
+AI-Whys 更新了对全双工实时语音交互大模型 Moshi 的深度剖析！内容覆盖设计架构（流式空洞卷积、流式 Transformer）、训练方法（Temporal Transformer 和 Depformer 两个维度上的 teacher forcing）、LoRA 微调方法（结合 GPU 显存分析说明 LoRA 为何省显存）、流式推理，以及 vLLM 式 continuous batching 状态管理的底层原理，并给出了 PyTorch 完整代码实现！
+
+图 1 是 Moshi 的全览图，左侧是 Mimi codec，右上方是流式推理阶段，右下方是训练阶段：
+
+![Moshi 全览图：Mimi codec、流式推理与训练阶段](/assets/posts/ai-whys-moshi/fig1-moshi-overview.jpg)
+
+图 2 是 Moshi 的 codec——Mimi 的架构，包含流式空洞卷积和流式 Transformer，以及 vLLM 式 continuous batching 在服务多用户时管理流式卷积的 state 和 KV cache 的方式：
+
+![Mimi codec 架构图](/assets/posts/ai-whys-moshi/fig2-mimi-codec.jpg)
+
+图 3 是 Moshi 训练阶段的剖析，由此引出 teacher forcing 和 RL 对性能上限影响的对比，以及 Depformer 在架构设计上与 Temporal Transformer 不同背后的原因：表征和延迟的博弈。表征和现实约束的博弈，一直是深度学习发展的一条主线：
+
+![Moshi 训练阶段剖析图](/assets/posts/ai-whys-moshi/fig3-training-phase.jpg)
+
+图 4 是 Moshi 流式推理的流程图，展现了 user 和 AI 实时对话的时序逻辑关系：
+
+![Moshi 流式推理时序图](/assets/posts/ai-whys-moshi/fig4-streaming-inference.jpg)
+
+图 5 是 LoRA 微调训练方法在算法和 infra 双层面的解析：算法上说明 LoRA 为什么有效，工程上说明它能节省 GPU 显存、节省的是哪部分显存：
+
+![LoRA 微调的算法与 infra 双层面解析](/assets/posts/ai-whys-moshi/fig5-lora-analysis.jpg)
+
+为了看懂显存分析，需要先清楚正常模型训练过程中 GPU 显存的变化趋势，因此图 6 给出了简单场景下训练时正向传播和反向传播的 GPU 显存趋势图：
+
+![训练时正向与反向传播的 GPU 显存趋势图](/assets/posts/ai-whys-moshi/fig6-gpu-memory-trend.jpg)
+
+在学习 Moshi 的过程中，我对表征的设计有了更多感悟和直觉。未来 AI-Whys 会开一个新专题，分析离散单峰、离散多峰、连续单峰、连续多峰问题，从而引出 Diffusion 和 Flow Matching。敬请期待！
+
+上述内容的代码复现地址：[AI-Whys Moshi 代码](https://github.com/ZHYsfl/ai-whys/tree/main/code/full-duplex-chat/moshi)。欢迎各位大佬关注、交流、点 star！

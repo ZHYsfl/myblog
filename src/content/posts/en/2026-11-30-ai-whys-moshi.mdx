@@ -1,0 +1,41 @@
+---
+title: 'AI-Whys Adds a Moshi Volume: A Full Anatomy of a Full-Duplex Real-Time Speech LLM with PyTorch Reproduction'
+date: 2026-11-30
+category: 'ai-theory'
+tags: ['Moshi', 'Full-Duplex Speech', 'LoRA', 'PyTorch', 'Open Source']
+lang: 'en'
+slug: 'ai-whys-moshi'
+translationOf: 'ai-whys-moshi'
+readingTime: 3
+description: ''
+---
+
+AI-Whys now features a deep dive into Moshi, a full-duplex real-time speech interaction LLM! The coverage spans its design architecture (streaming dilated convolutions and streaming Transformers), its training method (teacher forcing along the two dimensions of the Temporal Transformer and the Depformer), its LoRA fine-tuning method (with a GPU memory analysis explaining why LoRA saves memory), streaming inference, and the underlying principles of vLLM-style continuous batching state management — all backed by a complete PyTorch implementation!
+
+Figure 1 is the Moshi overview: the Mimi codec on the left, the streaming inference phase at the top right, and the training phase at the bottom right:
+
+![Moshi overview: Mimi codec, streaming inference, and training phases](/assets/posts/ai-whys-moshi/fig1-moshi-overview.jpg)
+
+Figure 2 shows the architecture of Mimi, Moshi's codec, including streaming dilated convolutions and streaming Transformers, as well as how vLLM-style continuous batching manages streaming convolution states and KV caches when serving multiple users:
+
+![Mimi codec architecture](/assets/posts/ai-whys-moshi/fig2-mimi-codec.jpg)
+
+Figure 3 dissects Moshi's training phase, which leads to a comparison between teacher forcing and RL in terms of their impact on the performance ceiling, and to the reason why the Depformer is architecturally different from the Temporal Transformer: the trade-off between representation and latency. The tension between representation and real-world constraints has always been a main thread in the development of deep learning:
+
+![Dissection of Moshi's training phase](/assets/posts/ai-whys-moshi/fig3-training-phase.jpg)
+
+Figure 4 is the flowchart of Moshi's streaming inference, showing the temporal logic of a real-time conversation between the user and the AI:
+
+![Moshi streaming inference timeline](/assets/posts/ai-whys-moshi/fig4-streaming-inference.jpg)
+
+Figure 5 analyzes the LoRA fine-tuning method on both the algorithmic and infrastructure levels: why LoRA works algorithmically, and which parts of GPU memory it saves in engineering terms:
+
+![LoRA fine-tuning analyzed on algorithmic and infrastructure levels](/assets/posts/ai-whys-moshi/fig5-lora-analysis.jpg)
+
+To make sense of the memory analysis, one first needs to understand how GPU memory changes during normal model training. Figure 6 therefore shows the GPU memory trend of forward and backward propagation in a simple training scenario:
+
+![GPU memory trend of forward and backward propagation during training](/assets/posts/ai-whys-moshi/fig6-gpu-memory-trend.jpg)
+
+While studying Moshi, I gained new insights and intuition about representation design. AI-Whys will soon open a new series analyzing discrete unimodal, discrete multimodal, continuous unimodal, and continuous multimodal problems, leading to Diffusion and Flow Matching. Stay tuned!
+
+Code reproduction for all of the above: [AI-Whys Moshi code](https://github.com/ZHYsfl/ai-whys/tree/main/code/full-duplex-chat/moshi). Follow along, exchange ideas, and star the project!
