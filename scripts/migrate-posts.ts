@@ -59,8 +59,6 @@ const CATEGORY_MAP: Record<string, string> = {
   '260621-Returning-Ubuntu-Partitions-to-D-Drive-A-Year-of-Dev-Setup-Evolution': 'backend',
   '260626-Aunt-Fangfang-on-the-Basketball-Court': 'social',
   '260630-OpenAI-SDK-Automatically-Injects-Tool-Schema': 'ai-infra',
-  '260729-VLA的核心思想架构与数据流图': 'ai-theory',
-  '260729-The-Core-Architecture-and-Data-Flow-of-VLA': 'ai-theory',
   '260813-2026年暑假论坛实践总结': 'personal-growth',
   '260813-2026-Summer-Forum-Training-Camp-Retrospective': 'personal-growth',
   和学弟的AI学习建议对话: 'learning',
@@ -114,20 +112,6 @@ const TAGS_MAP: Record<string, string[]> = {
     'Tool Schema',
     'Context Engineering',
   ],
-  '260729-VLA的核心思想架构与数据流图': [
-    'VLA',
-    'Embodied AI',
-    'Agent Architecture',
-    '3D Gaussian',
-    'Flow Matching',
-  ],
-  '260729-The-Core-Architecture-and-Data-Flow-of-VLA': [
-    'VLA',
-    'Embodied AI',
-    'Agent Architecture',
-    '3D Gaussian',
-    'Flow Matching',
-  ],
   '260813-2026年暑假论坛实践总结': [
     'Summer Forum',
     'Embodied AI',
@@ -152,7 +136,6 @@ const TRANSLATION_PAIRS: Record<string, string> = {
     '260621-Returning-Ubuntu-Partitions-to-D-Drive-A-Year-of-Dev-Setup-Evolution',
   '260626-篮球场上的芳芳阿姨': '260626-Aunt-Fangfang-on-the-Basketball-Court',
   '260630-OpenAI-SDK已自动注入工具Schema': '260630-OpenAI-SDK-Automatically-Injects-Tool-Schema',
-  '260729-VLA的核心思想架构与数据流图': '260729-The-Core-Architecture-and-Data-Flow-of-VLA',
   '260813-2026年暑假论坛实践总结': '260813-2026-Summer-Forum-Training-Camp-Retrospective',
 };
 
