@@ -16,7 +16,7 @@ const esc = (s: string) => s;
 const contact = zh.contact.items.map((i) => i.replace(/^[^：:]*[：:]\s*/, ''));
 const name = '周浩洋';
 
-const photo = await sharp('public/images/about/photo2.jpg')
+const photo = await sharp('scripts/cv/photo2.jpg')
   .resize(160, 160, { fit: 'cover' })
   .jpeg({ quality: 82, mozjpeg: true })
   .toBuffer();
