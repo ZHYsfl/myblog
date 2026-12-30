@@ -1,0 +1,154 @@
+---
+title: '边听边说：全双工语音对话系统的全景解构与实证审计｜精读 EMNLP 2026 综述《Speaking While Listening》'
+date: 2026-12-30
+category: 'ai-theory'
+tags: ['全双工语音', '语音大模型', '论文精读', 'EMNLP 2026', '综述']
+lang: 'zh'
+slug: 'emnlp-2026-speaking-while-listening'
+translationOf: 'emnlp-2026-speaking-while-listening'
+readingTime: 9
+description: ''
+---
+
+全双工语音对话（Full-Duplex Spoken Dialogue Systems, FD-SDS）并不是“延迟更低的半双工”——它真正要解决的核心问题是：**当用户还在说话时，系统在每一帧到底该做什么**？是继续讲、立刻停嘴、顺嘴附和一句“嗯”，还是无视旁人插话？
+
+![边听边说：全双工语音对话系统的全景解构与实证审计全景概览](/assets/posts/emnlp-2026-speaking-while-listening/01-cover.jpg)
+
+## 综述范围：聚焦双向实时对话决策
+
+在全双工综述谱系里，早期工作大多沿“级联 vs 端到端”（如 _WavChat_）或“手工工程 vs 学习式”（如 _From Turn-Taking To Synchronous Dialogue_）划线；而这篇综述将锚点精准钉在了 **GPT-4o 发布之后的新一代全双工系统**，以 2024 年前的工业界 L0 流水线作为历史基线，把相邻的流式语音大模型纳入分类学参照，同时明确排除了纯 TTS、纯 ASR、声音克隆等非对话音频生成任务。
+
+![survey 范围界定](/assets/posts/emnlp-2026-speaking-while-listening/02-survey-scope.jpg)
+
+_survey 范围界定_
+
+这套边界划得非常干净：一切讨论只围绕“双向实时对话决策”展开。
+
+## 演进脉络、L0–L3 架构分层与执行粒度
+
+从时间线看，全双工经历了几个关键节点：
+
+- **前大模型时代的双轨并行**：工业界早在 2022 年前就用 VAD + EoT + 对话管理器跑出了规模化落地的模块化全双工流水线（如 Google Duplex、Ant Group、Alibaba DAMO），学术界则深耕 POMDP 框架与话轮转换机制研究。
+- **技术拐点（语音 Token 化）**：EnCodec、AudioLM、VALL-E、SpeechTokenizer、SpeechGPT 到 dGSLM，让语音得以直接进入自回归语言模型范式。
+- **商业引爆点与半双工复现潮**：2024 年 5 月 GPT-4o 引爆实时语音热潮，随后涌现的 Mini-Omni、LLaMA-Omni、GLM-4-Voice 等第一波开源复现整体仍停留在半双工阶段。
+- **全双工架构大分化（L0–L3）**：作者按“**双工决策在技术栈哪一层做出**”将现有系统划分为四个层级，各个层级百花齐放，并特意强调 **L0–L3 是设计选择，而非简单的先进程度阶梯**：
+  - **L0 模块级（Module-level）**：双工调度器独立于 LLM 之外，代表系统包括 FlexDuo、FireRedChat、X-Talk、SoulX-Duplug、FastTurn、EasyTurn。
+  - **L1 隐状态级（Hidden-state-level）**：外挂轻量预测模块读取 LLM 内部隐状态来决定交互状态，代表如 MinMo、Freeze-Omni（非全双工流式参照如 Qwen2.5/3/3.5-Omni 的 Thinker-Talker 结构）。
+  - **L2 Token 级（Token-level）**：直接把双工交互编码进 Token 序列，涵盖并行双流、扁平化交错与状态 Token 等路线（如 LSLM、Moshi、OmniFlatten、SyncLLM、Mini-Omni2、Fun-Audio-Chat、Covo-Audio、PersonaPlex），以及非标准骨干 DuplexMamba 和无编解码器设计 SALMONN-omni 等新兴方向。
+  - **L3 表征级（Representation-level）**：双流共享连续隐状态、用户中途输入直接因果修正助手的生成隐状态，**目前尚无已发表系统落地**。
+
+![History of FD-SDS 全景演进与架构分支图](/assets/posts/emnlp-2026-speaking-while-listening/03-history-and-architecture.jpg)
+
+_History of FD-SDS 全景演进与架构分支图_
+
+光看“决策在哪一层做”还不够，工程落地更致命的维度是**执行粒度（Execution granularity）——双工决策多久能触达音频输出**。从下表对比可以直观看到：L0/L1 多落在模块周期或分块边界，而 L2 内部同样分化剧烈——Moshi 做到 80 ms 帧级响应，SyncLLM 落在 160–240 ms 分块级，DuplexMamba 则是 2–3 秒分块边界，而 L3 的终极目标则是连续无界更新。
+
+![How quickly duplex decision reaches the audio output 执行粒度对比表](/assets/posts/emnlp-2026-speaking-while-listening/04-execution-granularity.jpg)
+
+_How quickly duplex decision reaches the audio output 执行粒度对比表_
+
+## 三维交互本体论与五态决策状态机
+
+此外，怎么科学地定义“全双工到底要处理哪些场景”，避免各家论文各说各话？作者构建了一套正交的三维交互本体论：
+
+![Which interactions the system should handle 交互本体论图](/assets/posts/emnlp-2026-speaking-while-listening/05-interaction-ontology.jpg)
+
+_Which interactions the system should handle 交互本体论图_
+
+- **时间关系 T（Temporal, 5 类）**：T1 顺序交替、T2 无缝衔接（Latched）、T3 短暂重叠（Overlap）、T4 持续并发（Concurrent，**2026 年最核心的数据瓶颈**）、T5 静默。
+- **用户意图 I（User Intent, 7 类）**：I1 正常信息传递、I2 附和（Backchannel，如“嗯嗯、明白”）、I3 自我修正（Repair）、I4 抢话打断（Floor-claim）、I5 交出话语权（Floor yield）、I6 犹豫卡顿（Disfluency）、I7 第三方无关语音（电视声或旁人插话）。
+- **系统动作 R（System Response, 6 类）**：R1 继续说、R2 立刻停止、R3 等待倾听、R4 插入附和、R5 忽略滤波、R6 主动开启话轮。
+
+三者笛卡尔积共 5 × 7 × 6 = 210 个组合格子，剔除物理上不可能和语用上冗余的组合后，可收敛为几十类可精确追踪的标准交互原语。
+
+有了交互原语，系统在任一毫秒究竟处于什么状态？作者顺着 Neural FSM 和 FlexDuo 的脉络，提炼出一套统一的**五态十一转移决策状态机**：**IDLE（空闲）、LISTEN（倾听）、SPEAK（说话）、WAIT（等待停顿确认）、DUAL（边听边说）**。每条边都严格由 (T, I) 触发并对应具体的响应动作 R，试图把原本散乱的“打断、附和、抗噪、停顿保持”全部收束进一张清晰的状态转移图里。
+
+![What the system is doing at each instant (FSM) 状态机图](/assets/posts/emnlp-2026-speaking-while-listening/06-decision-fsm.jpg)
+
+_What the system is doing at each instant (FSM) 状态机图_
+
+**吐槽与略读提示**：坦白讲，FSM 这一节是全篇我认为写得最混乱、逻辑瑕疵也最多的一块。感觉作者为了凑齐一套形式化框架略显用力过猛，很多转移条件的划分其实挺拧巴的，读的时候抓个大意**略读即可**。如果你读完这部分也有同感，或者觉得其中某些状态转移其实有更合理的建模方式，非常欢迎在 [X 原文评论区](https://x.com/Zane129942/status/2138205826548695307) 分享讨论。
+
+## 实证审计（一）：架构可达性与兑现鸿沟
+
+搭完了这篇综述的**理论骨架**：架构怎么分层、交互有哪些原语、系统状态如何流转，但全双工最怕停留在纸面概念上——接下来正式进入全篇最硬核的下半场：**实证审计（Empirical Audit）**。作者沿着 **架构 → 数据 → 评测** 这条完整的因果链条层层下钻，直接剥开当前主流全双工系统的真实成色，去回答那个最核心的诊断问题：现有系统频频翻车，病根到底卡在哪一环？
+
+![architecture audit 三层审计与严格停嘴延迟图](/assets/posts/emnlp-2026-speaking-while-listening/07-architecture-audit.jpg)
+
+_architecture audit 三层审计与严格停嘴延迟图_
+
+来看架构审计。全篇最具杀伤力的部分，是作者把“架构理论”和“真实表现”拆成了**三级漏斗**来审计：
+
+1. **架构可达（Architecturally reachable）**：从原理上看，L0–L2 各自能覆盖哪些状态，比如 L2 理论上已经触达全部五个状态。
+2. **论文自报（Source-paper reported）**：盘点各家原论文自己宣称支持哪些交互格子。
+3. **独立实测（Independently measured）**：作者在完整的 **Full-Duplex-Bench v1.5（498 个场景）** 上，对多个开源系统跑了独立复现，并引入了严格停嘴延迟（Strict Stop-latency）与右删失（Censored）统计，避免“超时没停下来的失败样本被悄悄丢弃导致平均延迟虚低”。
+
+结果直接暴露出巨大的**兑现鸿沟（Realization Gap）**——**架构容量（理论上能干）与实证行为（实际上干成了）之间存在明显断层**：
+
+- 同属 L2 扁平化家族的 **Mini-Omni2** 和 **OmniFlatten** 架构上限完全一致，但在 FDB 实测中，Mini-Omni2 既没有展现出 T3-I2 附和，也没有展现出 T4 并发说话。
+- 在严格停嘴实测中，即便表现最稳的 Moshi 停嘴成功率为 96.7%（P50 341 ms / P90 1000 ms），Freeze-Omni 则降到 76.6%（P50 897 ms / P90 1708 ms），DuplexCascade 为 73.3%（P50 612 ms / P90 1263 ms）。
+- 更致命的是，所有被审计的开源系统在 **T4 持续并发追踪** 上几乎全军覆没。
+
+## 实证审计（二）：训练数据天花板与五条破局路径
+
+为什么会出现“同架构不同命”？作者一针见血地指出：病根卡在**架构的下游、评测的上游——训练数据的交互格子覆盖度**。来看数据审计：把目前全双工开源社区能摸到的公开双通道对话语料加起来（Fisher、Switchboard、CallHome、Candor、MagicData-RAMC、EasyTurn、HumDial-EIBench 等），总池子大约只有 **5,000 小时量级**，而且大多是偏老旧的电话或受控录音。相比之下，工业界闭源产品的私有真实业务流数据普遍要大上 **1 到 2 个数量级**。
+
+![training-data audit 训练数据审计与破局路径图](/assets/posts/emnlp-2026-speaking-while-listening/08-training-data-audit.jpg)
+
+_training-data audit 训练数据审计与破局路径图_
+
+作者在这里给出了一句极其精准的判断：**“数据决定行为的天花板，架构决定增益（data sets the ceiling of behavior while architecture sets the gain）”**。面对开源与工业界的巨大数据鸿沟，综述梳理出**五条核心破局方向**：
+
+- 基于交互本体论的逐格精准注入合成（Ontology-driven synthesis with per-cell injection）；
+- 跨语料对齐融合（Cross-corpus alignment）；
+- 针对 T4 并发场景的定向真实双通道采集（Targeted real two-channel T4 collection）；
+- 智能体互博自博弈数据生成（Agent-vs-agent self-play）；
+- 针对数据稀缺设计的补偿型训练目标（Objectives that compensate for scarcity）。
+
+## 实证审计（三）：评测体系失效与三大结构性缺口
+
+最后看评测审计。在评测层面，综述先给传统语音四大指标判了“构造性失效”：
+
+- **WER** 只测 ASR 听写准不准；
+- **MOS** 只测 TTS 合成好不好听；
+- **BLEU** 只测文本回复答得好不好；
+- **End-of-turn latency** 只测话轮结束后的调度延迟——而它暗含的前提是存在清晰的“话轮边界”，在双方持续叠着说话的 T4 并发场景下连定义根基都不复存在。
+
+为了避免单一汇总分数掩盖归因，作者呼吁每个全双工系统都应汇报**三要素画像**：**(i) L 层级、(ii) 训练数据格子覆盖画像、(iii) 在 FDB v1.5 / v2 协议下的逐格实证行为**。
+
+但即便是目前最前沿的全双工基准（注意区分两个名字极像的不同系列：Lin et al. 的版本化套件 **Full-Duplex-Bench v1–v3** 与 Peng et al. 的可配置场景生成器 **FD-Bench**，以及 Talking Turns、MTR-DuplexBench、EasyTurn 等），依然存在三个体系级结构性缺口：
+
+1. **考官是“死”的**：几乎所有音频都是静态预录或按固定脚本推进，缺乏真正能临场见招拆招的自适应对手。
+2. **语种与声学严重偏科**：约 95% 的公开测试音频是电话或 Zoom 环境下的英语，工业界高频使用的**手机麦克风声学环境与中文普通话场景**至今没有标准化。
+3. **缺一套“卸妆探针”（最锋利的一刀）**：现有公开基准均缺少显式的**因果影响探针（causal-influence probe）**，无法区分**实质性全双工（substantive full-duplex）与表观全双工（apparent full-duplex）**——分块交替系统完全可以靠一听见声音就飞快闭嘴刷出漂亮的停嘴延迟，却根本没有在发声中途把用户的语音真正融入内部理解与生成。
+
+![evaluation audit 评测体系审计图](/assets/posts/emnlp-2026-speaking-while-listening/09-evaluation-audit.jpg)
+
+_evaluation audit 评测体系审计图_
+
+## 展望 L3 架构前沿：连续隐空间的三条支柱与三道硬墙
+
+最后，让我们展望神秘的 L3 架构。如果说 L0–L2 的核心瓶颈大多在数据与调度，那么尚未有人真正做出来的 **L3（Representation-level）** 则是纯粹的架构无人区——它试图彻底溶解感知与生成之间的离散 Token 边界，让 DUAL 状态原生存在共享连续隐空间中。
+
+作者指出了来自通用 AI 上游的三条核心支柱，让 L3 不再只是概念占位符：
+
+![L3 frontier 架构前沿图](/assets/posts/emnlp-2026-speaking-while-listening/10-l3-frontier.jpg)
+
+_L3 frontier 架构前沿图_
+
+- **连续隐变量自回归流式生成**：从图像侧的 MAR + Flow Matching，到音频侧的 CALM，再到输入侧 Gemma 4 的无编码器直通路径，正在拆掉离散码本每帧 K 个 Token 的序列瓶颈。
+- **JEPA 风格的双流预测**：沿袭 I-JEPA、V-JEPA 到 V-JEPA 2 / 2.1 的隐空间特征预测范式，直接从联合上下文预测助手隐状态，有望直接从无标注双通道录音里自监督学出全双工交互动力学。
+- **世界模型条件化对话**：借鉴 Genie 等世界模型思路，让连续隐空间直接编码话语权归属与交互预期，使原本离散的五个状态演变为隐空间中的连续区域。
+
+而挡在真 L3 面前的，正是三道极具博士研究价值的硬墙：**根深蒂固的离散 Tokenizer 底座、连续生成的实时毫秒级延迟鸿沟，以及学界至今尚未形成共识的理论空白——一个 L3 隐空间究竟应该编码哪些信息**。
+
+## 写在最后
+
+通读下来，这篇综述最打动我的地方在于它把全双工从“语音圈的细分技巧”拉升到了一个**集底层系统、交互本体、数据合成、评测归因与连续表征前沿于一体的全栈问题**。数据定天花板、架构定增益、因果探针去伪存真——这套诊断框架对我接下来五年的博士研究和实验设计非常有指导意义。
+
+之后我会顺着这篇综述画出的版图，每周深挖至少一篇 full duplex 方向的论文。**如果你对全双工的某篇具体论文或某个子方向最感兴趣，欢迎在 [X 原文评论区](https://x.com/Zane129942/status/2138205826548695307) 告诉我，我来安排后续拆解！**
+
+参考链接：
+
+- [原论文：Speaking While Listening (EMNLP 2026)](https://aclanthology.org/2026.emnlp-main.1126.pdf)
+- [本文首发于 X (@Zane129942)](https://x.com/Zane129942/status/2138205826548695307)

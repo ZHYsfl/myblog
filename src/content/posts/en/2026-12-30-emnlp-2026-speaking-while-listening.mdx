@@ -1,0 +1,154 @@
+---
+title: 'Speaking While Listening: A Full-Stack Anatomy and Empirical Audit of Full-Duplex Spoken Dialogue Systems (EMNLP 2026 Survey)'
+date: 2026-12-30
+category: 'ai-theory'
+tags: ['Full-Duplex Speech', 'Speech LLMs', 'Paper Reading', 'EMNLP 2026', 'Survey']
+lang: 'en'
+slug: 'emnlp-2026-speaking-while-listening'
+translationOf: 'emnlp-2026-speaking-while-listening'
+readingTime: 10
+description: ''
+---
+
+Full-Duplex Spoken Dialogue Systems (FD-SDS) are not merely “lower-latency half-duplex.” The real core problem they must solve is: **while the user is still speaking, what should the system do at every single frame?** Should it keep talking, stop immediately, slip in a brief “uh-huh,” or ignore a bystander chiming in?
+
+![Speaking While Listening: Full-Duplex Spoken Dialogue Systems overview](/assets/posts/emnlp-2026-speaking-while-listening/01-cover.jpg)
+
+## Survey Scope: Focusing Strictly on Real-Time Bidirectional Dialogue Decisions
+
+Within the lineage of full-duplex surveys, earlier works mostly drew their lines along “cascaded vs. end-to-end” (such as _WavChat_) or “engineered vs. learned” (such as _From Turn-Taking To Synchronous Dialogue_). This EMNLP 2026 survey anchors itself squarely on **post-GPT-4o full-duplex systems**, treats pre-2024 industrial L0 pipelines as historical baselines, includes adjacent streaming speech-LMs as taxonomic references, and explicitly excludes non-dialogue audio generation tasks such as TTS-only, ASR-only, and voice cloning.
+
+![Survey scope definition](/assets/posts/emnlp-2026-speaking-while-listening/02-survey-scope.jpg)
+
+_Survey scope definition_
+
+That boundary is drawn cleanly: every discussion stays focused on “real-time bidirectional dialogue decision-making.”
+
+## Evolution, the L0–L3 Architectural Hierarchy, and Execution Granularity
+
+Looking across the timeline, full-duplex dialogue has gone through several pivotal milestones:
+
+- **Dual-track progress in the pre-LLM era**: Before 2022, industry had already deployed modular full-duplex pipelines at production scale using VAD + EoT + dialogue managers (such as Google Duplex, Ant Group, and Alibaba DAMO), while academia focused on POMDP frameworks and turn-taking mechanics.
+- **Technical pivot (speech tokenization)**: EnCodec, AudioLM, VALL-E, SpeechTokenizer, SpeechGPT, and dGSLM brought speech directly into the autoregressive language modeling paradigm.
+- **Commercial pivot and the half-duplex replication wave**: GPT-4o ignited the real-time voice boom in May 2024, followed by a first wave of open-source replications—Mini-Omni, LLaMA-Omni, GLM-4-Voice—that remained largely half-duplex.
+- **Architectural diversification (L0–L3)**: The authors categorize existing systems into four layers based on **where in the stack the duplex decision is made**, and specifically emphasize that **L0–L3 are design choices rather than a simple ladder of sophistication**:
+  - **L0 Module-level**: The duplex scheduler lives outside the LLM. Representative systems include FlexDuo, FireRedChat, X-Talk, SoulX-Duplug, FastTurn, and EasyTurn.
+  - **L1 Hidden-state-level**: A lightweight sidecar predictor reads the LLM's internal hidden states to determine the interaction state. Examples include MinMo and Freeze-Omni (with non-FD streaming references such as the Thinker-Talker architecture of Qwen2.5/3/3.5-Omni).
+  - **L2 Token-level**: Duplex interaction is encoded directly into the token sequence, spanning parallel dual-stream, flattened interleaved, and state-token routes (such as LSLM, Moshi, OmniFlatten, SyncLLM, Mini-Omni2, Fun-Audio-Chat, Covo-Audio, and PersonaPlex), alongside emerging directions such as non-standard backbones (DuplexMamba) and codec-free designs (SALMONN-omni).
+  - **L3 Representation-level**: Both streams share a continuous latent state so that mid-utterance user audio causally updates the assistant's generative latent state directly—**no published system has realized this yet**.
+
+![History of FD-SDS: evolution and architectural taxonomy](/assets/posts/emnlp-2026-speaking-while-listening/03-history-and-architecture.jpg)
+
+_History of FD-SDS: evolution and architectural taxonomy_
+
+Looking solely at “where the decision is made” is not enough; an even more decisive dimension for real-world deployment is **execution granularity—how quickly a duplex decision reaches the audio output**. As the comparison table makes clear, L0 and L1 generally operate at module rates or chunk boundaries, while L2 itself diverges sharply: Moshi achieves 80 ms frame-level responsiveness, SyncLLM sits at 160–240 ms chunk boundaries, DuplexMamba operates on 2–3 second chunks, and L3's ultimate target is continuous, unbounded updating.
+
+![Execution granularity: how quickly a duplex decision reaches the audio output](/assets/posts/emnlp-2026-speaking-while-listening/04-execution-granularity.jpg)
+
+_Execution granularity: how quickly a duplex decision reaches the audio output_
+
+## Three-Dimensional Interaction Ontology and Five-State Decision FSM
+
+How can the field define rigorously what scenarios a full-duplex system should actually handle, instead of every paper talking past the others? The authors construct an orthogonal three-dimensional interaction ontology:
+
+![Interaction ontology: which interactions the system should handle](/assets/posts/emnlp-2026-speaking-while-listening/05-interaction-ontology.jpg)
+
+_Interaction ontology: which interactions the system should handle_
+
+- **Temporal relation T (5 classes)**: T1 Sequential, T2 Latched (seamless handoff), T3 Overlap (brief overlap), T4 Concurrent (sustained overlap—**the core data bottleneck in 2026**), and T5 Silence.
+- **User intent I (7 classes)**: I1 Information delivery, I2 Backchannel (“uh-huh,” “got it”), I3 Repair (self-correction), I4 Floor-claim (interruption), I5 Floor-yield, I6 Disfluency (hesitation), and I7 Third-party speech (TV audio or bystanders talking).
+- **System response R (6 classes)**: R1 Continue, R2 Stop immediately, R3 Wait and keep listening, R4 Backchannel, R5 Ignore/filter, and R6 Initiate a turn proactively.
+
+Their Cartesian product yields 5 × 7 × 6 = 210 cells. After pruning physically impossible and pragmatically redundant combinations, this converges to a few dozen well-defined, trackable interaction primitives.
+
+Given these primitives, what state is the system in at any given millisecond? Following the lineage of Neural FSM and FlexDuo, the authors distill a unified **five-state, eleven-transition decision state machine**: **IDLE**, **LISTEN**, **SPEAK**, **WAIT** (holding through a pause), and **DUAL** (speaking while listening). Every edge is strictly triggered by a `(T, I)` pair and mapped to a response action `R`, attempting to unify previously scattered phenomena—barge-in, backchanneling, noise rejection, and pause holding—into a single state-transition diagram.
+
+![Decision FSM: what the system is doing at each instant](/assets/posts/emnlp-2026-speaking-while-listening/06-decision-fsm.jpg)
+
+_Decision FSM: what the system is doing at each instant_
+
+**Critique & skimming tip**: To be candid, the FSM section is the messiest part of the entire survey and has the most logical rough edges. It feels as though the authors pushed a bit too hard to assemble a neat formal framework, leaving several transition conditions rather contrived—grasping the gist and **skimming through it is enough**. If you felt the same while reading it, or have cleaner ways to model some of these transitions, feel free to share your thoughts in the [comments on the original X post](https://x.com/Zane129942/status/2138205826548695307).
+
+## Empirical Audit (Part I): Architectural Reachability vs. the Realization Gap
+
+That completes the survey's **theoretical skeleton**: how architectures stratify, which interaction primitives exist, and how system states transition. Yet full-duplex research cannot afford to stay on paper—what follows is the hardest-hitting second half of the paper: the **Empirical Audit**. Tracing the complete causal chain of **Architecture → Data → Evaluation**, the authors strip away surface claims on today's mainstream full-duplex systems to answer the central diagnostic question: when existing systems repeatedly break down, where does the root cause actually live?
+
+![Architecture audit: three-stage funnel and strict stop-latency](/assets/posts/emnlp-2026-speaking-while-listening/07-architecture-audit.jpg)
+
+_Architecture audit: three-stage funnel and strict stop-latency_
+
+Start with the architecture audit. The sharpest move in the entire survey is splitting architectural theory from actual behavior into a **three-stage funnel**:
+
+1. **Architecturally reachable**: Which states L0–L2 can cover in principle—for instance, L2 theoretically reaches all five states.
+2. **Source-paper reported**: Cataloging which interaction cells each original paper claims to support.
+3. **Independently measured**: Independently reproducing multiple open-source systems on the full **Full-Duplex-Bench v1.5 (498 scenarios)**, introducing **Strict Stop-latency** and **right-censored** statistics so that failed trials where the model never stopped within the timeout window cannot be quietly dropped to artificially deflate mean latency.
+
+The results expose a massive **Realization Gap**—a stark disconnect between **architectural capacity** (what a model can do in principle) and **empirical behavior** (what it actually does in practice):
+
+- Both **Mini-Omni2** and **OmniFlatten** belong to the L2 flattened family and share the exact same architectural ceiling, yet on FDB measurements Mini-Omni2 exhibits neither T3-I2 backchanneling nor T4 concurrent speech.
+- Under strict stop-latency testing, even the steadiest model, Moshi, achieves a 96.7% stop success rate (P50 341 ms / P90 1000 ms), whereas Freeze-Omni drops to 76.6% (P50 897 ms / P90 1708 ms) and DuplexCascade to 73.3% (P50 612 ms / P90 1263 ms).
+- Most tellingly, every audited open-source system nearly wipes out on **T4 sustained concurrent tracking**.
+
+## Empirical Audit (Part II): The Training-Data Ceiling and Five Breakthrough Paths
+
+Why do two systems with the same architecture end up with completely different fates? The authors pinpoint the bottleneck **downstream of architecture and upstream of evaluation: interaction-cell coverage in training data**. Pooling all public two-channel dialogue corpora available to the open-source community (Fisher, Switchboard, CallHome, Candor, MagicData-RAMC, EasyTurn, HumDial-EIBench, etc.) yields only **around 5,000 hours in total**, mostly dated telephone or controlled recordings. By contrast, proprietary production streams inside closed-source industrial products are widely believed to be **one to two orders of magnitude larger**.
+
+![Training-data audit and five paths forward](/assets/posts/emnlp-2026-speaking-while-listening/08-training-data-audit.jpg)
+
+_Training-data audit and five paths forward_
+
+Here the authors offer a remarkably crisp diagnosis: **“data sets the ceiling of behavior while architecture sets the gain.”** Confronting this open-source-versus-industrial data gap, the survey lays out **five core paths forward**:
+
+- Ontology-driven synthesis with per-cell injection;
+- Cross-corpus alignment;
+- Targeted real two-channel T4 collection;
+- Agent-vs-agent self-play;
+- Training objectives that compensate for data scarcity.
+
+## Empirical Audit (Part III): Broken Legacy Metrics and Three Structural Evaluation Gaps
+
+Finally, consider the evaluation audit. At the metric level, the survey declares all four traditional speech metrics **structurally invalid by construction** for full-duplex dialogue:
+
+- **WER** only measures how accurately ASR transcribes;
+- **MOS** only measures how natural TTS sounds;
+- **BLEU** only measures text-response quality;
+- **End-of-turn latency** only measures scheduling delay after a turn ends—which implicitly presupposes a clean “turn boundary” whose very definition collapses under T4 sustained concurrent speech.
+
+To prevent single aggregate scores from obscuring attribution, the authors argue that every full-duplex system should report a **three-part profile**: **(i) its L-layer, (ii) its training-data cell coverage profile, and (iii) its per-cell empirical behavior under the FDB v1.5 / v2 protocol**.
+
+Yet even the most cutting-edge full-duplex benchmarks today (note the distinction between two confusingly similar names: Lin et al.'s versioned suite **Full-Duplex-Bench v1–v3** versus Peng et al.'s configurable scenario generator **FD-Bench**, alongside Talking Turns, MTR-DuplexBench, EasyTurn, and others) still suffer from three systemic structural gaps:
+
+1. **The examiner is static**: Almost all test audio is pre-recorded or follows fixed scripts, lacking an adaptive adversary that reacts on the fly.
+2. **Severe language and acoustic skew**: Roughly 95% of public test audio is English recorded over telephone or Zoom; **mobile microphone acoustics and Mandarin Chinese**—heavily used in industry—remain unstandardized.
+3. **No “unmasking probe” (the sharpest cut of all)**: No existing public benchmark includes an explicit **causal-influence probe** capable of separating **substantive full-duplex** from **apparent full-duplex**. A chunk-alternated system can easily rack up impressive stop-latency numbers simply by shutting up the instant it detects sound, without ever genuinely incorporating incoming user speech into its internal understanding and generation mid-utterance.
+
+![Evaluation audit: benchmarks, legacy metrics, and three structural gaps](/assets/posts/emnlp-2026-speaking-while-listening/09-evaluation-audit.jpg)
+
+_Evaluation audit: benchmarks, legacy metrics, and three structural gaps_
+
+## Looking Ahead to the L3 Frontier: Three Pillars and Three Hard Walls
+
+Finally, let us look ahead to the elusive L3 frontier. If the primary bottlenecks of L0–L2 lie mostly in data and scheduling, **L3 (Representation-level)**—which no one has built yet—is a pure architectural frontier: it seeks to dissolve the discrete token boundary between perception and generation altogether, letting the `DUAL` state exist natively inside a shared continuous latent space.
+
+The authors highlight three upstream pillars from general AI that turn L3 from a placeholder into a concrete research trajectory:
+
+![L3 frontier: upstream pillars and open walls](/assets/posts/emnlp-2026-speaking-while-listening/10-l3-frontier.jpg)
+
+_L3 frontier: upstream pillars and open walls_
+
+- **Continuous-latent autoregressive streaming**: From MAR + Flow Matching in vision, to CALM in audio, to Gemma 4's encoder-free input path, the field is dismantling the sequence bottleneck of K discrete codebook tokens per frame.
+- **JEPA-style dual-stream prediction**: Following I-JEPA, V-JEPA, and V-JEPA 2 / 2.1, predicting the assistant's latent state directly from joint context opens the door to learning full-duplex interaction dynamics self-supervised directly from unlabeled two-channel recordings.
+- **World-model-conditioned dialogue**: Drawing on world models such as Genie, a continuous latent space could directly encode floor ownership and interaction expectations, turning the five discrete FSM states into continuous regions of latent space.
+
+Standing directly in front of true L3 are three PhD-worthy walls: **the entrenched discrete tokenizer substrate, the real-time millisecond latency gap of continuous generation, and a wide-open theoretical blank—there is still no consensus on what an L3 latent space should actually encode**.
+
+## Closing Thoughts
+
+Reading through this survey, what struck me most is how it elevates full-duplex speech from a “niche bag of speech-community tricks” into a **full-stack problem spanning systems engineering, interaction ontology, data synthesis, empirical attribution, and continuous representation frontiers**. Data sets the ceiling, architecture sets the gain, and causal probes separate substance from illusion—this diagnostic framework will be tremendously valuable for guiding my next five years of PhD research and experimental design.
+
+Going forward, I plan to follow the map laid out by this survey and dissect at least one full-duplex paper every week. **If there is a specific paper or sub-topic in full-duplex speech you would most like to see broken down next, let me know in the [comments on the original X post](https://x.com/Zane129942/status/2138205826548695307)!**
+
+References:
+
+- [Original paper: Speaking While Listening (EMNLP 2026)](https://aclanthology.org/2026.emnlp-main.1126.pdf)
+- [Originally posted on X (@Zane129942)](https://x.com/Zane129942/status/2138205826548695307)

@@ -1,0 +1,120 @@
+{
+  "plates": [
+    {
+      "elements": [
+        {
+          "type": "text",
+          "x": 500,
+          "y": 34,
+          "content": "EMNLP 2026 · Speaking While Listening",
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 500,
+          "y": 74,
+          "content": {
+            "zh": "全双工语音对话 · L0–L3 架构谱系与三层实证审计",
+            "en": "full-duplex spoken dialogue · L0–L3 taxonomy & empirical audit"
+          },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        { "type": "circle", "x": 155, "y": 182, "r": 52 },
+        {
+          "type": "text",
+          "x": 155,
+          "y": 186,
+          "content": "L0",
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        { "type": "arrow", "from": [215, 182], "to": [323, 182] },
+        { "type": "circle", "x": 385, "y": 182, "r": 52 },
+        {
+          "type": "text",
+          "x": 385,
+          "y": 186,
+          "content": "L1",
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        { "type": "arrow", "from": [445, 182], "to": [553, 182] },
+        { "type": "circle", "x": 615, "y": 182, "r": 52 },
+        {
+          "type": "text",
+          "x": 615,
+          "y": 186,
+          "content": "L2",
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        { "type": "arrow", "from": [675, 182], "to": [781, 182], "accent": true },
+        { "type": "circle", "x": 845, "y": 182, "r": 56, "accent": true },
+        {
+          "type": "text",
+          "x": 845,
+          "y": 186,
+          "content": "L3",
+          "size": "m",
+          "tone": "accent",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 155,
+          "y": 268,
+          "content": { "zh": "模块级 · 外置调度", "en": "module · external" },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 385,
+          "y": 268,
+          "content": { "zh": "隐状态级 · 侧挂预测", "en": "hidden · sidecar" },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 615,
+          "y": 268,
+          "content": { "zh": "Token 级 · 序列编码", "en": "token · in-sequence" },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 845,
+          "y": 268,
+          "content": { "zh": "表征级 · 连续隐空间", "en": "latent · open frontier" },
+          "size": "s",
+          "tone": "accent",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 500,
+          "y": 338,
+          "content": {
+            "zh": "数据定天花板 · 架构定增益 · 因果探针去伪存真",
+            "en": "data sets the ceiling · architecture sets the gain · causal probes verify"
+          },
+          "size": "s",
+          "tone": "accent",
+          "align": "center"
+        }
+      ]
+    }
+  ]
+}
