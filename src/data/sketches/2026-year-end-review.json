@@ -1,0 +1,136 @@
+{
+  "plates": [
+    {
+      "elements": [
+        {
+          "type": "text",
+          "x": 500,
+          "y": 34,
+          "content": { "zh": "2026 年终总结", "en": "2026 Year-End Review" },
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 500,
+          "y": 72,
+          "content": {
+            "zh": "从嘈杂与不确定中沉淀出的八条原则",
+            "en": "eight principles distilled from noise and uncertainty"
+          },
+          "size": "s",
+          "tone": "muted",
+          "align": "center"
+        },
+        { "type": "circle", "x": 500, "y": 192, "r": 92 },
+        { "type": "circle", "x": 500, "y": 192, "r": 46, "accent": true },
+        {
+          "type": "orbitDots",
+          "x": 500,
+          "y": 192,
+          "r": 92,
+          "count": 8,
+          "accentEvery": 2,
+          "startDeg": -90
+        },
+        {
+          "type": "text",
+          "x": 500,
+          "y": 194,
+          "content": "2026",
+          "size": "m",
+          "tone": "ink",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "x": 355,
+          "y": 132,
+          "content": { "zh": "① 差异化与生态位", "en": "01 · niche & differentiation" },
+          "size": "s",
+          "tone": "muted",
+          "align": "right"
+        },
+        {
+          "type": "text",
+          "x": 355,
+          "y": 172,
+          "content": { "zh": "② 反脆弱与长期主义", "en": "02 · antifragile & long-term" },
+          "size": "s",
+          "tone": "muted",
+          "align": "right"
+        },
+        {
+          "type": "text",
+          "x": 355,
+          "y": 212,
+          "content": { "zh": "③ 审美、判断与品位", "en": "03 · taste & judgment" },
+          "size": "s",
+          "tone": "muted",
+          "align": "right"
+        },
+        {
+          "type": "text",
+          "x": 355,
+          "y": 252,
+          "content": { "zh": "④ 做成的热情 · 真诚谦逊", "en": "04 · drive, sincerity, humility" },
+          "size": "s",
+          "tone": "muted",
+          "align": "right"
+        },
+        {
+          "type": "text",
+          "x": 645,
+          "y": 132,
+          "content": { "zh": "⑤ 互为 API · 创造价值", "en": "05 · treat & act as an API" },
+          "size": "s",
+          "tone": "muted",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "x": 645,
+          "y": 172,
+          "content": {
+            "zh": "⑥ 实事求是 · 拒绝经验主义",
+            "en": "06 · first principles over habit"
+          },
+          "size": "s",
+          "tone": "muted",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "x": 645,
+          "y": 212,
+          "content": { "zh": "⑦ 聚焦与做减法", "en": "07 · focus & subtraction" },
+          "size": "s",
+          "tone": "muted",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "x": 645,
+          "y": 252,
+          "content": { "zh": "⑧ 不确定中动作不变形", "en": "08 · keep form in uncertainty" },
+          "size": "s",
+          "tone": "accent",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "x": 500,
+          "y": 340,
+          "content": {
+            "zh": "永远相信更好的东西在后面",
+            "en": "always believe the best is still ahead"
+          },
+          "size": "s",
+          "tone": "accent",
+          "align": "center"
+        }
+      ]
+    }
+  ]
+}
