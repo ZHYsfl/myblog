@@ -50,7 +50,7 @@ export const copy = {
     honors: {
       title: '竞赛与荣誉',
       items: [
-        'ai-whys 自学仓库 · GitHub 110+ stars（持续更新）——深度学习 / 强化学习 / AI Agent 系统性笔记与实现',
+        'ai-whys 自学仓库 · GitHub 130+ stars（持续更新）——深度学习 / 强化学习 / AI Agent 系统性笔记与实现',
         '中国大学生服务外包创新创业大赛 · 全国三等奖（2025.06）——队长，Voice Agent 方向，赴青岛现场答辩',
         '中关村 AI Agents Vibe Coding 黑客松 · 特别表彰（2025.07）——组长，获刘俊明老师与 Pine AI 前首席科学家李博杰老师特别表彰',
         'CleanRL 开源贡献 PR #535（2026.01）——改进 cleanrl_utils/buffers.py 张量重塑一致性处理',
@@ -61,14 +61,14 @@ export const copy = {
       items: [
         '研究能力：完整的科研闭环经验——问题定义、方法创新、评测构建与实验分析；具备大模型 SFT / RL 训练实战经验。',
         '研究方向：全双工端到端实时语音交互大模型、语音智能体、Agentic RL 与人机语音交互。',
-        '音频工程：熟悉开源语音模型的落地应用，为本站音乐页 108 首翻唱实现了逐字卡拉 OK 歌词。',
+        '音频工程：熟悉开源语音模型的落地应用，为本站音乐页 149 首翻唱实现了逐字卡拉 OK 歌词。',
         '理论基础：扎实的数理基础与强化学习理论；兼具将研究想法快速验证落地的实现能力。',
       ],
     },
     traits: {
       title: '个人特质',
       items: [
-        '研究自驱：独立完成多个从问题定义到实验验证的完整科研闭环；完成强化学习 44 页手写笔记，GitHub 过去一年 1.9k+ 次 commit。',
+        '研究自驱：独立完成多个从问题定义到实验验证的完整科研闭环；完成强化学习 44 页手写笔记，GitHub 过去一年 2.1k+ 次 commit。',
         '团队领导力：大学期间所有项目均担任队长 / 负责人，主导跨校团队协作、代码评审与开发流程规范。',
         '抗压与迭代：在多次科研方向调整与失败实验中提炼方法论并持续改进。',
       ],
@@ -136,7 +136,7 @@ export const copy = {
     honors: {
       title: 'Honors & Experience',
       items: [
-        'ai-whys self-study repo · 110+ GitHub stars (ongoing) — systematic notes and implementations on deep learning, RL, and AI agents',
+        'ai-whys self-study repo · 130+ GitHub stars (ongoing) — systematic notes and implementations on deep learning, RL, and AI agents',
         'National Third Prize, China College Students Service Outsourcing Innovation & Entrepreneurship Competition (Jun 2025) — team leader, Voice Agent, on-site defense in Qingdao',
         'Special recognition, Zhongguancun AI Agents Vibe Coding Hackathon (Jul 2025) — team leader, recognized by mentor Liu Junming and Pine AI former Chief Scientist Li Bojie',
         'CleanRL open-source contribution PR #535 (Jan 2026) — improved tensor reshaping consistency in cleanrl_utils/buffers.py',
@@ -147,14 +147,14 @@ export const copy = {
       items: [
         'Research: full research-loop experience — problem formulation, method innovation, benchmark construction, and experiment analysis; hands-on LLM SFT / RL training.',
         'Focus: full-duplex end-to-end real-time speech interaction models, voice agents, Agentic RL, and human-agent voice interaction.',
-        'Audio engineering: hands-on application of open-source speech models, powering word-by-word karaoke lyrics for 108 covers on this site.',
+        'Audio engineering: hands-on application of open-source speech models, powering word-by-word karaoke lyrics for 149 covers on this site.',
         'Theory: solid mathematical foundation and reinforcement learning theory, plus the ability to validate research ideas quickly.',
       ],
     },
     traits: {
       title: 'Core Traits',
       items: [
-        'Research-driven: independently completed multiple research loops from problem formulation to experimental validation; 44 pages of handwritten RL notes; 1.9k+ GitHub commits in the past year.',
+        'Research-driven: independently completed multiple research loops from problem formulation to experimental validation; 44 pages of handwritten RL notes; 2.1k+ GitHub commits in the past year.',
         'Team leadership: led every university project as captain / lead; directed cross-university collaboration, code review, and development workflow.',
         'Resilience: distilled methodology from multiple direction changes and failed experiments, iterating continuously.',
       ],
