@@ -9,21 +9,21 @@ export const copy = {
       gpa: 'GPA 3.79 / 4.0，专业前 4.94%（18 / 364），英语六级 549 分。',
       math: '核心课程：机器学习 96.4；线性代数 98.1；大学物理 97.2；算法设计与分析 94.5。',
       cs: '概率论 94.8；数据结构期末机考 100；微积分三学期均分 91.8。',
-      summary: '直博方向：全双工端到端实时语音交互大模型与语音智能体。',
+      summary: '直博方向：全双工语音大模型与系统（Full-Duplex Models & Systems）。',
     },
     research: {
       title: '科研与项目经历',
       items: [
         {
-          title: 'AudioCC Lab —— 全双工语音大模型与语音智能体研究',
+          title: 'AudioCC Lab —— 全双工语音大模型与系统研究',
           date: '2026.08 — 至今',
           sub: '拟录取直博生 · 张王优老师 · 上海交通大学人工智能学院 · 进行中',
-          body: `聚焦全双工端到端实时交互语音大模型与语音智能体：训练端到端实时语音大模型，构建交互场景语音 Benchmark，评估并改进模型的实时交互、推理与理解能力。`,
+          body: `聚焦全双工语音大模型与系统（Full-Duplex Models & Systems）：训练全双工端到端实时语音交互大模型，构建全双工交互系统与评测 Benchmark，系统性提升模型的实时交互、推理与理解能力。`,
         },
         {
           title: 'VoxFlow —— 语音多智能体交互系统',
           date: '2026.03 — 至今',
-          sub: 'AudioCC Lab · 负责人 · 独立提出并完成 · 因学术保密已闭源',
+          sub: 'AudioCC Lab · 负责人 · 独立提出并完成 · 开源',
           link: { label: 'GitHub', url: 'https://github.com/ZHYsfl/VoxFlow' },
           body: `定义问题：多智能体系统中 Agent 数量增长带来的交互入口碎片化——每个 Agent 各需一个界面，与人自然习惯的语音通道相矛盾。<br />提出 <strong>单语音入口 + 多 Agent 总线</strong>架构，将多 Agent 协作的交互复杂度收敛至单一语音通道；新增 Agent 仅需注册三件套，系统交互能力随 Agent 注册持续扩展。<br />提出 <strong>"边听边想边做"</strong>的流式交互机制，支持中英文混说与播放中途打断（barge-in），打通本地全链路语音识别与合成，实现低延迟连续语音交互。<br />以课件制作为首任务闭环验证：纯语音完成需求澄清、初稿生成与多轮修改，预览随改随更新。`,
         },
@@ -50,6 +50,7 @@ export const copy = {
     honors: {
       title: '竞赛与荣誉',
       items: [
+        'ICASSP 2027 Audio Editing 挑战赛 · Agent Track 全球第三名（2026.10 — 2026.11）——团队成员，受邀撰写 ICASSP 论文',
         'ai-whys 自学仓库 · GitHub 130+ stars（持续更新）——深度学习 / 强化学习 / AI Agent 系统性笔记与实现',
         '中国大学生服务外包创新创业大赛 · 全国三等奖（2025.06）——队长，Voice Agent 方向，赴青岛现场答辩',
         '中关村 AI Agents Vibe Coding 黑客松 · 特别表彰（2025.07）——组长，获刘俊明老师与 Pine AI 前首席科学家李博杰老师特别表彰',
@@ -60,7 +61,7 @@ export const copy = {
       title: '专业技能',
       items: [
         '研究能力：完整的科研闭环经验——问题定义、方法创新、评测构建与实验分析；具备大模型 SFT / RL 训练实战经验。',
-        '研究方向：全双工端到端实时语音交互大模型、语音智能体、Agentic RL 与人机语音交互。',
+        '研究方向：全双工语音大模型与系统（Full-Duplex Models & Systems）、语音智能体、Agentic RL 与人机语音交互。',
         '音频工程：熟悉开源语音模型的落地应用，为本站音乐页 149 首翻唱实现了逐字卡拉 OK 歌词。',
         '理论基础：扎实的数理基础与强化学习理论；兼具将研究想法快速验证落地的实现能力。',
       ],
@@ -95,21 +96,21 @@ export const copy = {
       math: 'Core courses: Machine Learning 96.4; Linear Algebra 98.1; College Physics 97.2; Algorithm Design & Analysis 94.5.',
       cs: 'Probability 94.8; Data Structures (machine exam) 100; Calculus avg. 91.8.',
       summary:
-        'Direct PhD focus: full-duplex end-to-end real-time speech interaction models and voice agents.',
+        'Direct PhD focus: Full-Duplex Models & Systems (end-to-end real-time speech interaction models and systems).',
     },
     research: {
       title: 'Research & Projects',
       items: [
         {
-          title: 'AudioCC Lab — Full-Duplex Speech Models & Voice Agent Research',
+          title: 'AudioCC Lab — Full-Duplex Models & Systems Research',
           date: 'Aug 2026 — Present',
           sub: 'Admitted direct PhD student · Prof. Zhang Wangyou · SJTU School of AI · In progress',
-          body: `Focusing on full-duplex end-to-end real-time speech interaction models and voice agents: training end-to-end real-time speech models, and constructing interactive-scenario voice benchmarks to evaluate and improve the models' real-time interaction, reasoning, and understanding.`,
+          body: `Focusing on Full-Duplex Models & Systems: training end-to-end real-time full-duplex speech models, and building full-duplex interaction systems and benchmarks to evaluate and improve real-time interaction, reasoning, and understanding.`,
         },
         {
           title: 'VoxFlow — Voice Multi-Agent Interaction System',
           date: 'Mar 2026 — Present',
-          sub: 'AudioCC Lab · Lead · independently conceived and built · Closed source for academic confidentiality',
+          sub: 'AudioCC Lab · Lead · independently conceived and built · Open source',
           link: { label: 'GitHub', url: 'https://github.com/ZHYsfl/VoxFlow' },
           body: `Formulated the problem: interaction entries fragment as agents multiply — each agent demands its own screen, conflicting with the natural human habit of conversation.<br />Proposed a <strong>single-voice-entry + multi-agent bus</strong> architecture that converges interaction complexity onto one voice channel; registering a new agent takes only three pieces, so system capability grows as agents are added.<br />Proposed a <strong>"listen-while-thinking"</strong> streaming mechanism with code-mixed Chinese-English speech and mid-playback <strong>barge-in</strong>, backed by a local full-stack ASR/TTS pipeline for low-latency continuous voice interaction.<br />Validated with a PPT-authoring task loop: requirement clarification, draft generation, and multi-round revision completed by voice alone, with preview updating as changes are made.`,
         },
@@ -136,6 +137,7 @@ export const copy = {
     honors: {
       title: 'Honors & Experience',
       items: [
+        'Global 3rd Place, ICASSP 2027 Audio Editing Challenge — Agent Track (Oct — Nov 2026) — team member, invited to submit an ICASSP paper',
         'ai-whys self-study repo · 130+ GitHub stars (ongoing) — systematic notes and implementations on deep learning, RL, and AI agents',
         'National Third Prize, China College Students Service Outsourcing Innovation & Entrepreneurship Competition (Jun 2025) — team leader, Voice Agent, on-site defense in Qingdao',
         'Special recognition, Zhongguancun AI Agents Vibe Coding Hackathon (Jul 2025) — team leader, recognized by mentor Liu Junming and Pine AI former Chief Scientist Li Bojie',
@@ -146,7 +148,7 @@ export const copy = {
       title: 'Skills',
       items: [
         'Research: full research-loop experience — problem formulation, method innovation, benchmark construction, and experiment analysis; hands-on LLM SFT / RL training.',
-        'Focus: full-duplex end-to-end real-time speech interaction models, voice agents, Agentic RL, and human-agent voice interaction.',
+        'Focus: Full-Duplex Models & Systems, voice agents, Agentic RL, and human-agent voice interaction.',
         'Audio engineering: hands-on application of open-source speech models, powering word-by-word karaoke lyrics for 149 covers on this site.',
         'Theory: solid mathematical foundation and reinforcement learning theory, plus the ability to validate research ideas quickly.',
       ],

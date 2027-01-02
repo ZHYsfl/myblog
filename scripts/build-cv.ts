@@ -121,7 +121,7 @@ const html = `<!doctype html>
     <div class="head-row">
       <div>
         <h1>${name}</h1>
-        <p class="tagline">全双工端到端实时语音交互大模型 · 语音智能体</p>
+        <p class="tagline">全双工语音大模型与系统（Full-Duplex Models &amp; Systems）</p>
         <p class="contact">${contact.map((c) => `<span>${c}</span>`).join('')}<span>博客 zhouhaoyang.me</span></p>
       </div>
       <img class="me" src="${photoUri}" alt="" />
