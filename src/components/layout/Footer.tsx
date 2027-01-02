@@ -62,7 +62,8 @@ export function Footer() {
           </div>
         </div>
         <p className="mt-12 text-center text-xs text-muted/60">
-          © {new Date().getFullYear()} {SITE.authorEn}. {t.tagline} ·{' '}
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {SITE.authorEn}.{' '}
+          {t.tagline} ·{' '}
           <a href="/rss.xml" className="transition-colors hover:text-fg">
             {t.rss}
           </a>

@@ -11,6 +11,12 @@ export const SITE = {
   phone: '13223291973',
 } as const;
 
+export const ANALYTICS = {
+  umamiScriptUrl: 'https://cloud.umami.is/script.js',
+  umamiWebsiteId: '63b87178-7a7c-44a4-87cb-a265fde61fa1',
+  umamiDomains: 'zhouhaoyang.me,www.zhouhaoyang.me',
+} as const;
+
 export const CATEGORIES = [
   {
     id: 'ai-infra',

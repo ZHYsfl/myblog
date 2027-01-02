@@ -4,7 +4,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { GlobalPlayer } from '@/components/music/GlobalPlayer';
 import { NowPlaying } from '@/components/music/NowPlaying';
-import { SITE } from '@/lib/constants';
+import { ANALYTICS, SITE } from '@/lib/constants';
 import '@/styles/global.css';
 
 interface Props {
@@ -252,6 +252,17 @@ const pageTitle = title ? `${title} | ${SITE.authorEn}` : `${SITE.authorEn}`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <slot name="head" />
+    {
+      import.meta.env.PROD && ANALYTICS.umamiWebsiteId && (
+        <script
+          is:inline
+          defer
+          src={ANALYTICS.umamiScriptUrl}
+          data-website-id={ANALYTICS.umamiWebsiteId}
+          data-domains={ANALYTICS.umamiDomains}
+        />
+      )
+    }
     <script is:inline>
       // 歌曲列表兜底：即使 React 岛屿还没水合，点击也能播放
       document.addEventListener('click', (e) => {
