@@ -1,15 +1,39 @@
 [
   {
     "id": "",
+    "title": "此刻，你心里想起谁",
+    "artist": "周浩洋",
+    "file": "/songs/此刻，你心里想起谁_周浩洋.m4a"
+  },
+  {
+    "id": "",
     "title": "星光降落",
     "artist": "周浩洋",
     "file": "/songs/星光降落_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "夏天",
+    "artist": "周浩洋",
+    "file": "/songs/夏天_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "童话幻灭",
+    "artist": "周浩洋",
+    "file": "/songs/童话幻灭_周浩洋.m4a"
   },
   {
     "id": "bad-girl",
     "title": "Bad Girl",
     "artist": "周浩洋",
     "file": "/songs/Bad Girl_周浩洋.m4a"
+  },
+  {
+    "id": "i-really-like-you",
+    "title": "I Really Like You",
+    "artist": "周浩洋",
+    "file": "/songs/I-Really-Like-You_周浩洋.m4a"
   },
   {
     "id": "",
@@ -28,6 +52,18 @@
     "title": "放不下",
     "artist": "周浩洋",
     "file": "/songs/放不下_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "爱怎么了",
+    "artist": "周浩洋",
+    "file": "/songs/爱怎么了_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "你不知道的事",
+    "artist": "周浩洋",
+    "file": "/songs/你不知道的事_周浩洋.m4a"
   },
   {
     "id": "",
@@ -582,12 +618,6 @@
     "file": "/songs/暗恋_周浩洋.m4a"
   },
   {
-    "id": "i-really-like-you",
-    "title": "I Really Like You",
-    "artist": "周浩洋",
-    "file": "/songs/I-Really-Like-You_周浩洋.m4a"
-  },
-  {
     "id": "",
     "title": "坏女孩",
     "artist": "周浩洋",
@@ -646,5 +676,221 @@
     "title": "认输",
     "artist": "周浩洋",
     "file": "/songs/认输_周浩洋.m4a"
+  },
+  {
+    "id": "catherine",
+    "title": "Catherine",
+    "artist": "周浩洋",
+    "file": "/songs/Catherine_周浩洋.m4a"
+  },
+  {
+    "id": "deadman",
+    "title": "Deadman",
+    "artist": "周浩洋",
+    "file": "/songs/Deadman_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "不着地",
+    "artist": "周浩洋",
+    "file": "/songs/不着地_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "五月天",
+    "artist": "周浩洋",
+    "file": "/songs/五月天_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "回忆观影券",
+    "artist": "周浩洋",
+    "file": "/songs/回忆观影券_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "圈住你",
+    "artist": "周浩洋",
+    "file": "/songs/圈住你_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "在你的身边",
+    "artist": "周浩洋",
+    "file": "/songs/在你的身边_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "坠",
+    "artist": "周浩洋",
+    "file": "/songs/坠_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "城里的月光",
+    "artist": "周浩洋",
+    "file": "/songs/城里的月光_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "夏夜最后的烟火",
+    "artist": "周浩洋",
+    "file": "/songs/夏夜最后的烟火_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "大城小爱",
+    "artist": "周浩洋",
+    "file": "/songs/大城小爱_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "天后",
+    "artist": "周浩洋",
+    "file": "/songs/天后_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "小公主",
+    "artist": "周浩洋",
+    "file": "/songs/小公主_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "小星星",
+    "artist": "周浩洋",
+    "file": "/songs/小星星_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "岁月神偷",
+    "artist": "周浩洋",
+    "file": "/songs/岁月神偷_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "当我唱起这首歌",
+    "artist": "周浩洋",
+    "file": "/songs/当我唱起这首歌_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "当真",
+    "artist": "周浩洋",
+    "file": "/songs/当真_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "微微一笑很倾城",
+    "artist": "周浩洋",
+    "file": "/songs/微微一笑很倾城_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "我的歌声里",
+    "artist": "周浩洋",
+    "file": "/songs/我的歌声里_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "或许",
+    "artist": "周浩洋",
+    "file": "/songs/或许_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "爱在",
+    "artist": "周浩洋",
+    "file": "/songs/爱在_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "爱爱爱",
+    "artist": "周浩洋",
+    "file": "/songs/爱爱爱_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "爱琴海",
+    "artist": "周浩洋",
+    "file": "/songs/爱琴海_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "爱，很简单",
+    "artist": "周浩洋",
+    "file": "/songs/爱，很简单_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "破败花园",
+    "artist": "周浩洋",
+    "file": "/songs/破败花园_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "神探",
+    "artist": "周浩洋",
+    "file": "/songs/神探_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "秋",
+    "artist": "周浩洋",
+    "file": "/songs/秋_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "简单爱",
+    "artist": "周浩洋",
+    "file": "/songs/简单爱_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "累不累",
+    "artist": "周浩洋",
+    "file": "/songs/累不累_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "落差",
+    "artist": "周浩洋",
+    "file": "/songs/落差_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "蒲公英的约定",
+    "artist": "周浩洋",
+    "file": "/songs/蒲公英的约定_周浩洋.m4a"
+  },
+  {
+    "id": "live",
+    "title": "野子(Live)",
+    "artist": "周浩洋",
+    "file": "/songs/野子(Live)_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "园游会",
+    "artist": "周浩洋",
+    "file": "/songs/园游会_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "说好了不见面",
+    "artist": "周浩洋",
+    "file": "/songs/说好了不见面_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "誓言",
+    "artist": "周浩洋",
+    "file": "/songs/誓言_周浩洋.m4a"
+  },
+  {
+    "id": "",
+    "title": "那天下雨了",
+    "artist": "周浩洋",
+    "file": "/songs/那天下雨了_周浩洋.m4a"
   }
 ]
